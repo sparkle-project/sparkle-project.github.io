@@ -15,7 +15,7 @@ Note package installation should only be used for apps with very custom installa
 * No fallback for [rotating signing keys](/documentation#rotating-signing-keys) in case your signing keys need to change
 * No support for generating updates easily using the `generate_appcast` tool
 
-For maximum security, [opt into signing feeds](/documentation#signing-feeds) to prevent downgrade attacks for package installs, including signing feeds for other products that share the same EdDSA keys.
+For maximum security, [opt into signing feeds](/documentation#signing-feeds) to prevent downgrade attacks for package installs, including signing feeds or disabling [SUAllowsPackageUpdates](/documentation/customization#security-settings) for other products that share the same EdDSA keys.
 
 Applications that [install daemons](https://developer.apple.com/documentation/servicemanagement/smappservice) or [install system extensions](https://developer.apple.com/documentation/systemextensions/installing-system-extensions-and-drivers) do not need to distribute package installers.
 
