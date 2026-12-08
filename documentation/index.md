@@ -56,7 +56,7 @@ If you enable Library Validation, which is part of the Hardened Runtime and requ
 
 If your application is sandboxed, please also follow the [sandboxing guide](/documentation/sandboxing). Otherwise, you may optionally be interested in [removing Sparkle's XPC Services](/documentation/sandboxing#removing-xpc-services) to save space.
 
-[Pre-releases](//github.com/{{ site.github_username }}/Sparkle/releases) when available are published on GitHub. They are also available in Swift Package Manager, Carthage, and CocoaPods too by specifying the pre-release version in your project's manifest.
+[Pre-releases](//github.com/{{ site.github_username }}/Sparkle/releases) when available are published on GitHub. They are also available in Swift Package Manager, and Carthage too by specifying the pre-release version in your project's manifest.
 
 A more nightly build from our repository can be downloaded from our [GitHub Actions page](https://github.com/sparkle-project/Sparkle/actions?query=event%3Apush+is%3Asuccess+branch%3A2.x) by selecting a recent workflow commit and downloading the `Sparkle-distribution*.tar.xz` artifact. Alternatively, you may clone Sparkle's repository, run `make release`, and extract the binaries in the resulting `Sparkle-*.tar.xz` archive.
 
@@ -116,9 +116,9 @@ Please visit [Migrating to EdDSA from DSA](eddsa-migration) if you are still pro
 
 For greater security, you can opt into signing your update feed and release notes by enabling [SURequireSignedFeed](/documentation/customization/#security-settings). This validates the information presented to the user. For example, with a signed feed, an attacker that compromises an app's update server will not be able to inform and trick existing users to update from another location.
 
-[SUVerifyUpdateBeforeExtraction](/documentation/customization/#security-settings) must be enabled to use signed feeds. This option enforces validation of update archives before extracting them.
+[SUVerifyUpdateBeforeExtraction](/documentation/customization#security-settings) must be enabled to use signed feeds. This option enforces validation of update archives before extracting them.
 
-[SURequireFeedBundleIdentifier](/documentation/customization/#security-settings) is also recommended to be enabled for signed feeds. For [installer package updates](/documentation/package-updates/), this prevents cross-product downgrades if an attacker swaps your feed with another product's feed that is signed with the same keys.
+[SURequireFeedBundleIdentifier](/documentation/customization#security-settings) is also recommended to be enabled for signed feeds. For [installer package updates](/documentation/package-updates/), this prevents cross-product downgrades if an attacker swaps your feed with another product's feed that is signed with the same keys.
 
 With these options, more responsibility is on the developer to keep their signing keys safe and ensure their feeds and release notes stay correctly signed (modifications to these files will require re-signing them). For signed feeds, the [SUSignedFeedFailureExpirationInterval](/documentation/customization/#security-settings) option allows a limited fallback through [key rotation](#rotating-signing-keys) in case a feed hasn't been successfully validated for a lengthy period of time. Note when feed signing failures expire, Sparkle strips out information like release notes, links, and certain elements.
 
