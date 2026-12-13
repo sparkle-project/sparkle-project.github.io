@@ -10,7 +10,7 @@ We strongly recommend upgrading Sparkle to the [latest production release](//git
 
 Sparkle 2.11 offers a new Info.plist key [SURequireFeedBundleIdentifier](/documentation/customization#security-settings) we recommend using if you [sign your feed](/documentation#signing-feeds).
 
-If you use [package updates](/documentation/package-updates) or enable JavaScript in your release notes, we recommend [signing your feed](/documentation#signing-feeds) for increased security. For package updates, if you ship other apps that share the same signing keys we also recommend either signing their feeds or disabling [SUAllowsPackageUpdates](documentation/customization). Sparkle logs warnings for these cases.
+If you use [package updates](/documentation/package-updates) or enable JavaScript in your release notes, we recommend [signing your feed](/documentation#signing-feeds) for increased security. For package updates, if you ship other apps that share the same signing keys we also recommend either signing their feeds or disabling [SUAllowsPackageUpdates](/documentation/customization#security-settings). Sparkle logs warnings for these cases.
 
 Sparkle no longer supports updating other apps on the system if your app is sandboxed (using the Installer XPC Service). This is an unusual use case.
 
@@ -79,7 +79,7 @@ The `SUUpdater` class has been deprecated and split up in Sparkle 2, but it is s
 Sparkle 2 includes three new classes / protocols:
 * **[SPUUpdater](/documentation/api-reference/Classes/SPUUpdater.html)** - The main API in Sparkle for controlling the update mechanism.
 * **[SPUUserDriver](/documentation/api-reference/Protocols/SPUUserDriver.html)** - The API in Sparkle for controlling the user interface & interaction (`SPUStandardUserDriver` is the standard one).
-* **[SPUStandardUpdaterController](/documentation/api-reference/Classes/SPUStandardUpdaterController.html)** - A convenient controller class that instantiates a `SPUUpdater` targeting the main application bundle and uses Sparkle's standard user interface (`SPUStandardUserDriver`). This class can also be instantiated in a nib and allows [binding UI](/documentation/preferences-ui#sparkle-2) to it.
+* **[SPUStandardUpdaterController](/documentation/api-reference/Classes/SPUStandardUpdaterController.html)** - A convenient controller class that instantiates a `SPUUpdater` targeting the main application bundle and uses Sparkle's standard user interface (`SPUStandardUserDriver`). This class can also be instantiated in a nib and allows [binding UI](/documentation/preferences-ui) to it.
 
 If you were previously instantiating a `SUUpdater` in a nib, you will want to adopt `SPUStandardUpdaterController` as shown in the [basic setup](/documentation#2-set-up-a-sparkle-updater-object).
 
