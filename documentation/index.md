@@ -80,11 +80,11 @@ That's it. No other API calls are required to start the updater and have it mana
 
 Because Sparkle is installing executable code to your users' systems, you must be very careful about security. To let Sparkle know that a downloaded update is not corrupted and came from you (instead of a malicious attacker), we recommend:
 
-  * Serve updates over HTTPS and comply with Apple's [App Transport Security requirements](/documentation/app-transport-security/).
+  * Serve updates over HTTPS and comply with Apple's [App Transport Security requirements](/documentation/app-transport-security/). To prepare yourself for the future, also [check your server is quantum-safe](https://www.digicert.com/pqc-checker).
   * Notarize and code sign the application via Apple's Developer ID program (if possible). To diagnose basic code signing issues, you can run `codesign --deep --verify <path-to-app>`.
   * Sign the published update archive (dmg, zip, etc), [binary delta updates](/documentation/delta-updates/), and [installer packages](/documentation/package-updates/) with Sparkle's EdDSA (ed25519) signature.
 
-Please ensure your signing keys are kept safe and cannot be stolen if your web server is compromised. One way to ensure this for example is not having your signing keys accessible from the machine that is hosting your product.
+Please ensure your signing keys are kept safe and cannot be stolen if your web server is compromised. One way to ensure this is not having your signing keys accessible from the machine that is hosting your product.
 
 #### EdDSA (ed25519) signatures
 
@@ -122,7 +122,7 @@ For greater security, you can opt into signing your update feed and release note
 
 With these options, more responsibility is on the developer to keep their signing keys safe and ensure their feeds and release notes stay correctly signed (modifications to these files will require re-signing them). For signed feeds, the [SUSignedFeedFailureExpirationInterval](/documentation/customization/#security-settings) option allows a limited fallback through [key rotation](#rotating-signing-keys) in case a feed hasn't been successfully validated for a lengthy period of time. Note when feed signing failures expire, Sparkle strips out information like release notes, links, and certain elements.
 
-Signed feeds are validated as of Sparkle 2.9. Feed bundle identifiers are validated as of Sparkle 2.11 (beta).
+Signed feeds are validated as of Sparkle 2.9. Feed bundle identifiers are validated as of Sparkle 2.11.
 
 #### Rotating signing keys
 
@@ -140,7 +140,7 @@ If you distribute your app on your website as a zip or a tar archive, avoid plac
 
 Note by default Sparkle will not notify your user if an update cannot be performed, like if the app is running from a read-only mount or being impacted by app translocation.
 
-Sparkle supports updating from dmg, zip archives, tarballs, Apple Archives (as of Sparkle 2.7 / macOS 10.15), and [installer packages](/documentation/package-updates/), so you can generally reuse the same archive for distribution of your app on your website as well as Sparkle updates.
+Sparkle supports updating from dmg, zip archives, tarballs, Apple Archives (as of Sparkle 2.7), and [installer packages](/documentation/package-updates/), so you can generally reuse the same archive for distribution of your app on your website as well as Sparkle updates.
 
 ### 5. Publish your appcast
 
@@ -158,14 +158,14 @@ If you update regular app bundles and you have set up EdDSA signatures, you can 
 
   3. The tool will generate the appcast file (using filename from [`SUFeedURL`](/documentation/customization/)) and also [`*.delta` update](/documentation/delta-updates/) files for faster incremental updates. Upload your archives, the delta updates, and the appcast to your server.
 
-When generating the appcast, if an `.html` file exists with the same name as the archive, then it will added as the `releaseNotesLink`. As of Sparkle 2.9 and macOS 12, basic markdown support using a `.md` file has also been added. Run `generate_appcast -h` for a full overview and list of supported options.
+When generating the appcast, if an `.html` file exists with the same name as the archive, then it will be added as the `releaseNotesLink`. As of Sparkle 2.9 and macOS 12, basic markdown support using a `.md` file has also been added. Run `generate_appcast -h` for a full overview and list of supported options.
 
-If your app opts into [SURequireSignedFeed](/documentation/customization/#security-settings), `generate_appcast` will also sign your appcast and release note files. If you make further modifications to your appcast or release notes, you will need to re-run generate_appcast to generate updated signatures.
+If your app opts into [SURequireSignedFeed](/documentation/customization#security-settings), `generate_appcast` will also sign your appcast and release note files. If you make further modifications to your appcast or release notes, you will need to re-run generate_appcast to generate updated signatures.
 
 You can also create the appcast file manually (not recommended):
 
   * Make a copy of the sample appcast included in the Sparkle distribution.
-  * Read the sample appcast to familiarize yourself with the format, then edit out all the items and add one for the new version of your app by following the instructions at [Publishing an update](/documentation/publishing/#publishing-an-update).
+  * Read the sample appcast to familiarize yourself with the format, then edit out all the items and add one for the new version of your app by following the instructions at [Publishing an update](/documentation/publishing#publishing-an-update).
 
 ### 6. Test Sparkle out
 
@@ -185,7 +185,7 @@ Make sure to also keep Sparkle's debug symbols files (`.dSYM`) around as they wi
 
 That's it! You're done! You don't have to do any more. But you might want to:
 
-* [Read more on publishing an update](/documentation/publishing/#publishing-an-update)
+* [Read more on publishing an update](/documentation/publishing#publishing-an-update)
 * [Customize Sparkle's settings and behavior](/documentation/customization/) for your product.
 * [Add update settings](/documentation/preferences-ui/) to your settings panel.
 * [Add binary delta updates](/documentation/delta-updates/) to your application.
