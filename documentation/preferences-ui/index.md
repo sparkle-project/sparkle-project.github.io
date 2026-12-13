@@ -26,7 +26,7 @@ These instructions below are for adding settings in a Cocoa nib and assume you h
 
 ### Other settings
 
-Follow directions similar to [Enable automatic checking](#enable-automatic-checking) to bind a check button to `updater.automaticallyDownloadsUpdates` or `updater.sendsSystemProfile`. See [customization](/documentation/customization/#infoplist-settings) for details on the available keys.
+Follow directions similar to [Enable automatic checking](#enable-automatic-checking) to bind a check button to `updater.automaticallyDownloadsUpdates` or `updater.sendsSystemProfile`. See [customization](/documentation/customization/) for details on the available keys.
 
 ## Adding Settings in SwiftUI
 

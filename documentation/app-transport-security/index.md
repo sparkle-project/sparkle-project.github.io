@@ -13,4 +13,4 @@ Apple has deprecated insecure HTTP. Applications are by default **blocked from u
 
 App Transport Security has other specific requirements too, so please test updating your app even if you already are serving over HTTPS!
 
-[‹ Back to documentation](/documentation/#segue-for-security-concerns)
+[‹ Back to documentation](/documentation#3-segue-for-security-concerns)
