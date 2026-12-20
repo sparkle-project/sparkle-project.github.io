@@ -126,7 +126,7 @@ Signed feeds are validated as of Sparkle 2.9. Feed bundle identifiers are valida
 
 #### Rotating signing keys
 
-For regular application updates (not [installer package updates](/documentation/package-updates/)), if you both code-sign your application with Apple's Developer ID program and include a public EdDSA key for signing your update archive, Sparkle allows rotating keys by issuing a new update that changes either your Apple code signing certificate or your EdDSA keys (but not both). For applications that opt into enabling [SUVerifyUpdateBeforeExtraction](/documentation/customization/#security-settings), changing your EdDSA keys can only be done if the update archive is a Developer ID code signed disk image (dmg).
+For regular application updates (not [installer package updates](/documentation/package-updates/)), if you both code-sign your application with Apple's Developer ID program and include a public EdDSA key for signing your update archive, Sparkle allows rotating keys by issuing a new update that changes either your Apple code signing certificate or your EdDSA keys (but not both). For applications that opt into enabling [SUVerifyUpdateBeforeExtraction](/documentation/customization/#security-settings), changing your EdDSA keys can only be done if the update archive is a notarized & stapled Developer ID signed disk image (dmg).
 
 We recommend rotating keys only when necessary like if you need to change your Developer ID certificate, lose access to your EdDSA private key, or need to change (Ed)DSA keys due to [migrating away from DSA](eddsa-migration).
 
@@ -134,7 +134,7 @@ We recommend rotating keys only when necessary like if you need to change your D
 
 We recommend building your distributable app in Xcode by creating a <samp>Product › Archive</samp> and <samp>Distribute App</samp> choosing <samp>Developer ID</samp> method of distribution. Using Xcode's Archive Organizer will ensure Sparkle's helper tools are code signed properly for distribution. In automated environments, this process can be done using `xcodebuild archive` and `xcodebuild -exportArchive`.
 
-If you distribute your app on your website as a [notarized and Developer ID signed disk image](https://developer.apple.com/library/content/technotes/tn2206/_index.html#//apple_ref/doc/uid/DTS40007919-CH1-TNTAG17) (recommended), add an `/Applications` symlink in your disk image to encourage users to copy the app out of it.
+If you distribute your app on your website as a [notarized, stapled, and Developer ID signed disk image](https://developer.apple.com/library/content/technotes/tn2206/_index.html#//apple_ref/doc/uid/DTS40007919-CH1-TNTAG17) (recommended), add an `/Applications` symlink in your disk image to encourage users to copy the app out of it.
 
 If you distribute your app on your website as a zip or a tar archive, avoid placing anything but your app inside the archive so you can minimize [app translocation](https://lapcatsoftware.com/articles/app-translocation.html) issues.
 
