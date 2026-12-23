@@ -1,4 +1,4 @@
-name: "Update API Reference"
+name: "Update API Reference and Carthage Package"
 
 on:
   workflow_dispatch:
@@ -8,13 +8,13 @@ on:
         required: true
         default: "2.x"
 
-concurrency: 
+concurrency:
   group: update-repo-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  api-documentation:
-    name: "Update API Reference Documentation"
+  update-api-reference-and-carthage:
+    name: "Update API Reference and Carthage Package"
     runs-on: macos-26
 
     steps:
@@ -44,7 +44,7 @@ jobs:
           token: ${{ secrets.BOT_PERSONAL_ACCESS_TOKEN }}
           fetch-depth: 0
           path: 'sparkle-website'
-          
+
       - name: "Create Documentation Files"
         run: |
             cd "$GITHUB_WORKSPACE/sparkle-source"
@@ -56,6 +56,11 @@ jobs:
             rm -rf "documentation/api-reference"
             cp -R "$GITHUB_WORKSPACE/sparkle-source/Documentation/html" "documentation/api-reference"
 
+      - name: "Copy Carthage json"
+        run: |
+            cd "$GITHUB_WORKSPACE/sparkle-website"
+            cp "$GITHUB_WORKSPACE/sparkle-source/Carthage-dev.json" "Carthage/Sparkle.json"
+
       - name: "Commit and Push Changes"
         env:
           GITHUB_ACTOR: ${{ github.actor }}
@@ -66,5 +71,7 @@ jobs:
             git config user.name Sparkle-Bot
             git config user.email sparkle.project.bot@gmail.com
             git add "documentation/api-reference"
-            git commit -m "Update API documentation"
+            git diff --cached --quiet || git commit -m "Update API documentation"
+            git add "Carthage/Sparkle.json"
+            git diff --cached --quiet || git commit -m "Update Carthage spec"
             git push
