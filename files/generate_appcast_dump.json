@@ -1,0 +1,138 @@
+{
+  "appcasts" : [
+    {
+      "changed" : true,
+      "files" : {
+        "added" : [
+          {
+            "fromVersion" : "1.2",
+            "kind" : "delta",
+            "path" : "MyApp1.3-1.2.delta",
+            "version" : "1.3"
+          },
+          {
+            "fromVersion" : "1.1",
+            "kind" : "delta",
+            "path" : "MyApp1.3-1.1.delta",
+            "version" : "1.3"
+          },
+          {
+            "kind" : "mlDsaSignature",
+            "path" : "MyApp 1.3.zip.mlDsaSignature",
+            "version" : "1.3"
+          },
+          {
+            "fromVersion" : "1.2",
+            "kind" : "mlDsaSignature",
+            "path" : "MyApp1.3-1.2.delta.mlDsaSignature",
+            "version" : "1.3"
+          },
+          {
+            "fromVersion" : "1.1",
+            "kind" : "mlDsaSignature",
+            "path" : "MyApp1.3-1.1.delta.mlDsaSignature",
+            "version" : "1.3"
+          }
+        ],
+        "removed" : [
+          {
+            "fromVersion" : "1.0",
+            "kind" : "delta",
+            "path" : "MyApp1.2-1.0.delta",
+            "version" : "1.2"
+          },
+          {
+            "fromVersion" : "1.0",
+            "kind" : "mlDsaSignature",
+            "path" : "MyApp1.2-1.0.delta.mlDsaSignature",
+            "version" : "1.2"
+          }
+        ],
+        "updated" : [
+          {
+            "kind" : "releaseNotes",
+            "path" : "MyApp 1.3.html",
+            "version" : "1.3"
+          },
+          {
+            "kind" : "mlDsaSignature",
+            "path" : "MyApp 1.2.zip.mlDsaSignature",
+            "version" : "1.2"
+          }
+        ]
+      },
+      "items" : {
+        "added" : [
+          "1.3"
+        ],
+        "removed" : [
+          "1.0"
+        ],
+        "updated" : [
+          "1.2"
+        ]
+      },
+      "path" : "appcast.xml"
+    },
+    {
+      "changed" : false,
+      "files" : {
+        "added" : [
+
+        ],
+        "removed" : [
+
+        ],
+        "updated" : [
+
+        ]
+      },
+      "items" : {
+        "added" : [
+
+        ],
+        "removed" : [
+
+        ],
+        "updated" : [
+
+        ]
+      },
+      "path" : "appcast-legacy.xml"
+    }
+  ],
+  "moved" : [
+    {
+      "destination" : "old_updates/MyApp 1.0.zip",
+      "kind" : "archive",
+      "path" : "MyApp 1.0.zip",
+      "version" : "1.0"
+    },
+    {
+      "destination" : "old_updates/MyApp 1.0.zip.mlDsaSignature",
+      "kind" : "mlDsaSignature",
+      "path" : "MyApp 1.0.zip.mlDsaSignature",
+      "version" : "1.0"
+    },
+    {
+      "destination" : "old_updates/MyApp 1.0.html",
+      "kind" : "releaseNotes",
+      "path" : "MyApp 1.0.html",
+      "version" : "1.0"
+    },
+    {
+      "destination" : "old_updates/MyApp1.1-1.0.delta",
+      "kind" : "delta",
+      "path" : "MyApp1.1-1.0.delta"
+    },
+    {
+      "destination" : "old_updates/MyApp1.1-1.0.delta.mlDsaSignature",
+      "kind" : "mlDsaSignature",
+      "path" : "MyApp1.1-1.0.delta.mlDsaSignature"
+    }
+  ],
+  "pruned" : [
+    "old_updates/MyApp 0.9.zip",
+    "old_updates/MyApp1.0-0.9.delta"
+  ]
+}
